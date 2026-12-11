@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HuseynEliyev.com</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #1a2130;
+      --border: #252f44;
+      --text: #eef2f7;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --green: #10b981;
+      --yt: #ef4444;
+      --ig: #e1306c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 14, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      margin-top: 44px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    /* Haqqimda */
+    .about-box {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-edit-area {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    textarea, input[type="text"], input[type="url"] {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.98rem;
+      outline: none;
+    }
+
+    textarea:focus, input:focus {
+      border-color: var(--accent);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--muted);
+    }
+
+    .btn-yt {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-yt:hover {
+      background: rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-ig {
+      background: rgba(225, 48, 108, 0.14);
+      color: #f9a8d4;
+      border-color: rgba(225, 48, 108, 0.35);
+    }
+
+    .btn-ig:hover {
+      background: rgba(225, 48, 108, 0.25);
+    }
+
+    /* Faktlar */
+    .fact-display {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 210px;
+      gap: 18px;
+    }
+
+    .fact-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+    }
+
+    .badge-football {
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+    }
+
+    .counter {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .fact-text {
+      font-size: 1.12rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .fact-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tm-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 7px 13px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .tm-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    /* Linkler */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .link-card:hover {
+      border-color: var(--accent);
+    }
+
+    .link-info {
+      overflow: hidden;
+    }
+
+    .link-title {
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-title:hover {
+      color: var(--accent);
+    }
+
+    .link-url {
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+
+    .delete-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.1rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .add-link-form {
+      display: none;
+      grid-template-columns: 1fr 1.5fr auto;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 700px) {
+      .add-link-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Qeydler */
+    .notes-status {
+      font-size: 0.82rem;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Huseyn<span>Eliyev</span>.com</a>
+      <nav>
+        <a href="#haqqimda">Haqqımda</a>
+        <a href="#futbol">Futbol Faktları</a>
+        <a href="#elm">Texnologiya & Kosmos</a>
+        <a href="#linkler">Linklər</a>
+        <a href="#qeydler">Qeydlər</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HAQQIMDA -->
+    <section id="haqqimda">
+      <div class="section-header">
+        <h2>👤 Haqqımda</h2>
+        <button class="btn btn-ghost" id="editAboutBtn" onclick="toggleAboutEdit()">Redaktə et</button>
+      </div>
+      <div class="card about-box">
+        <p class="about-text" id="aboutText">Mən Hüseyn Əliyev, sadəcə gözləmədə qalın...</p>
+
+        <div class="about-edit-area" id="aboutEditArea">
+          <textarea id="aboutInput" rows="3"></textarea>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" onclick="saveAbout()">Yadda saxla</button>
+            <button class="btn btn-ghost" onclick="toggleAboutEdit()">Ləğv et</button>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.youtube.com/@sinyor_editz/featured" target="_blank" rel="noopener" class="btn btn-yt">
+            ▶ YouTube (@sinyor_editz)
+          </a>
+          <a href="https://www.instagram.com/sinyor_editz/" target="_blank" rel="noopener" class="btn btn-ig">
+            📷 Instagram (@sinyor_editz)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTBOL FAKTLARI -->
+    <section id="futbol">
+      <div class="section-header">
+        <h2>⚽ Qeyri-Adi Futbol Faktları</h2>
+      </div>
+      <div class="fact-display">
+        <div class="fact-meta">
+          <span class="badge badge-football" id="fbCategory">Futbol</span>
+          <span class="counter" id="fbCounter">1 / 14</span>
+        </div>
+        <p class="fact-text" id="fbText"></p>
+        <div class="fact-actions">
+          <a id="fbTmLink" href="#" target="_blank" rel="noopener" class="tm-link">
+            Transfermarkt Profilinə Bax ↗
+          </a>
+          <div class="nav-btns">
+            <button class="btn btn-ghost" onclick="changeFootballFact(-1)">← Əvvəlki</button>
+            <button class="btn btn-primary" onclick="changeFootballFact(1)">Növbəti fakt →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEXNOLOGIYA, KOSMOS & FIZIKA -->
+    <section id="elm">
+      <div class="section-header">
+        <h2>🚀 Texnologiya, Kosmos & Fizika</h2>
+      </div>
+      <div class="fact-display">
+        <div class="fact-meta">
+          <span class="badge" id="sciCategory">Texnologiya</span>
+          <span class="counter" id="sciCounter">1 / 12</span>
+        </div>
+        <p class="fact-text" id="sciText"></p>
+        <div class="fact-actions" style="justify-content: flex-end;">
+          <div class="nav-btns">
+            <button class="btn btn-ghost" onclick="changeSciFact(-1)">← Əvvəlki</button>
+            <button class="btn btn-primary" onclick="changeSciFact(1)">Növbəti fakt →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LINKLER -->
+    <section id="linkler">
+      <div class="section-header">
+        <h2>🔗 Linklər</h2>
+        <button class="btn btn-primary" onclick="toggleLinkForm()">+ Yeni Link Əlavə Et</button>
+      </div>
+
+      <div class="add-link-form" id="addLinkForm">
+        <input type="text" id="linkTitleInput" placeholder="Başlıq (məs: GitHub)" />
+        <input type="url" id="linkUrlInput" placeholder="URL (https://...)" />
+        <button class="btn btn-primary" onclick="addCustomLink()">Əlavə et</button>
+      </div>
+
+      <div class="links-grid" id="linksGrid"></div>
+    </section>
+
+    <!-- SEXSI QEYDLER -->
+    <section id="qeydler">
+      <div class="section-header">
+        <h2>📝 Şəxsi Qeydlər</h2>
+        <span class="notes-status" id="notesStatus">Avtomatik yadda saxlanıldı ✓</span>
+      </div>
+      <div class="card">
+        <textarea id="notesArea" rows="5" placeholder="Ağlına gələn ideyaları, planları və ya qeydləri bura yaz..."></textarea>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> HuseynEliyev.com — Bütün hüquqlar qorunur.
+  </footer>
+
+  <script>
+    // 1. HAQQIMDA
+    const defaultAbout = "Mən Hüseyn Əliyev, sadəcə gözləmədə qalın...";
+    const savedAbout = localStorage.getItem("he_about") || defaultAbout;
+    document.getElementById("aboutText").textContent = savedAbout;
+
+    function toggleAboutEdit() {
+      const textEl = document.getElementById("aboutText");
+      const editArea = document.getElementById("aboutEditArea");
+      const inputEl = document.getElementById("aboutInput");
+      const isEditing = editArea.style.display === "flex";
+
+      if (!isEditing) {
+        inputEl.value = textEl.textContent;
+        textEl.style.display = "none";
+        editArea.style.display = "flex";
+      } else {
+        textEl.style.display = "block";
+        editArea.style.display = "none";
+      }
+    }
+
+    function saveAbout() {
+      const val = document.getElementById("aboutInput").value.trim();
+      if (val) {
+        localStorage.setItem("he_about", val);
+        document.getElementById("aboutText").textContent = val;
+      }
+      toggleAboutEdit();
+    }
+
+    // 2. QEYRI-ADI FUTBOL FAKTLARI + TRANSFERMARKT
+    const footballFacts = [
+      {
+        tag: "Qapıçı Rekordu",
+        text: "Braziliyalı əfsanəvi qapıçı Rogério Ceni karyerası boyunca rəsmi oyunlarda düz 131 qol vurub — bu, bir çox hücumçunun karyera göstəricisindən daha yüksəkdir.",
+        tmName: "Rogério Ceni",
+        tmUrl: "https://www.transfermarkt.com/rogerio-ceni/profil/spieler/13811"
+      },
+      {
+        tag: "Qırmızı Vərəqə",
+        text: "İngiltərə həvəskar liqasında oynayan Lee Todd hakimin başlanğıc fitini çox ucadan çaldığına əsəbiləşib söyüş söydüyü üçün matçın cəmi 2-ci saniyəsində qırmızı vərəqə alaraq tarixə düşüb.",
+        tmName: "İngiltərə Futbolu (FA)",
+        tmUrl: "https://www.transfermarkt.com/premier-league/startseite/wettbewerb/GB1"
+      },
+      {
+        tag: "Kosmos & Futbol",
+        text: "2008-ci ildə Çempionlar Liqasının finalında John Terry-nin sürüşərək qaçırdığı penalti topu sonradan hərracda satılıb və həmin finalın rəsmi toplarından biri NASA astronavtları tərəfindən kosmosa aparılıb.",
+        tmName: "John Terry",
+        tmUrl: "https://www.transfermarkt.com/john-terry/profil/spieler/3160"
+      },
+      {
+        tag: "Öz Qapısına Het-Trik",
+        text: "Belçikalı müdafiəçi Stan Van Den Buys bir oyunda öz qapısına düz 3 qol (het-trik) vurub və komandası həmin matçı 3:2 hesabı ilə uduzub.",
+        tmName: "Jupiler Pro League",
+        tmUrl: "https://www.transfermarkt.com/jupiler-pro-league/startseite/wettbewerb/BE1"
+      },
+      {
+        tag: "Məğlubedilməzlik",
+        text: "Bayer 04 Leverkusen 2023/24 mövsümündə bütün turnirlərdə ardıcıl 51 rəsmi oyun məğlub olmayaraq Avropa futbol tarixinin ən uzun məğlubedilməzlik seriyasını qırıb.",
+        tmName: "Bayer 04 Leverkusen",
+        tmUrl: "https://www.transfermarkt.com/bayer-04-leverkusen/startseite/verein/15"
+      },
+      {
+        tag: "Düşməyən Klub",
+        text: "Real Madrid, FC Barcelona və Athletic Bilbao 1929-cu ildə La Liqa yarandığı gündən bəri heç vaxt aşağı liqaya düşməyən yeganə 3 klubdur.",
+        tmName: "Real Madrid",
+        tmUrl: "https://www.transfermarkt.com/real-madrid/startseite/verein/418"
+      },
+      {
+        tag: "Sarı Vərəqəsiz Karyera",
+        text: "İngiltərəli əfsanəvi hücumçu Gary Lineker 16 illik peşəkar karyerasında 560-dan çox rəsmi oyuna çıxıb və bir dəfə də olsun nə sarı, nə də qırmızı vərəqə almayıb.",
+        tmName: "Gary Lineker",
+        tmUrl: "https://www.transfermarkt.com/gary-lineker/profil/spieler/22256"
+      },
+      {
+        tag: "Müharibəni Dayandıran Oyun",
+        text: "1969-cu ildə Pelé və Santos klubu Nigeriyaya yoldaşlıq görüşünə gələndə ölkədə gedən vətəndaş müharibəsinin tərəfləri oyunu izləmək üçün 48 saatlıq rəsmi atəşkəs elan etmişdilər.",
+        tmName: "Pelé",
+        tmUrl: "https://www.transfermarkt.com/pele/profil/spieler/17121"
+      },
+      {
+        tag: "6 Hər Onillikdə Qol",
+        text: "Zlatan İbrahimoviç 1990-cı illərdə, 2000-ci illərdə, 2010-cu illərdə və 2020-ci illərdə — yəni 4 fərqli onillikdə rəsmi oyunlarda qol vuran nadir futbolçulardandır.",
+        tmName: "Zlatan Ibrahimović",
+        tmUrl: "https://www.transfermarkt.com/zlatan-ibrahimovic/profil/spieler/3455"
+      },
+      {
+        tag: "Ətə Görə Transfer",
+        text: "1998-ci ildə rumıniyalı futbolçu Ion Radu Jiul Petroșani klubundan Valcea klubuna pul qarşılığında yox, 500 kiloqram donuz və mal əti qarşılığında transfer olunmuşdu.",
+        tmName: "SuperLiga (Rumıniya)",
+        tmUrl: "https://www.transfermarkt.com/superliga/startseite/wettbewerb/RO1"
+      },
+      {
+        tag: "149 Avtoqol",
+        text: "2002-ci ildə Madaqaskar çempionatında AS Adema və SO l'Emyrne arasındakı oyunda hakim qərarlarına etiraz edən qonaq komanda bilərəkdən öz qapısına 149 qol vurmuş və oyun 149:0 bitmişdi.",
+        tmName: "FIFA Dünya Reytinqi",
+        tmUrl: "https://www.transfermarkt.com/statistik/weltrangliste"
+      },
+      {
+        tag: "Həftənin Hər Günü Qol",
+        text: "Cristiano Ronaldo həftənin bütün 7 günündə (Bazar ertəsindən Bazara qədər) rəsmi oyunlarda qol vuran ilk futbolçu kimi futbol tarixinə düşüb.",
+        tmName: "Cristiano Ronaldo",
+        tmUrl: "https://www.transfermarkt.com/cristiano-ronaldo/profil/spieler/8198"
+      },
+      {
+        tag: "Bir İldə 91 Qol",
+        text: "Lionel Messi 2012-ci təqvim ilində klub və milli komanda heyətində cəmi 69 oyunda 91 qol vuraraq Gerd Müllerin 40 illik dünya rekordunu yeniləyib.",
+        tmName: "Lionel Messi",
+        tmUrl: "https://www.transfermarkt.com/lionel-messi/profil/spieler/28003"
+      },
+      {
+        tag: "Püşklə Çempionluq",
+        text: "1968-ci il Avropa Çempionatının yarımfinalında İtaliya və SSRİ matçı 0:0 bitdikdən sonra penaltilər olmadığı üçün finalçını hakimin atdığı qəpik (püşk) müəyyən etmiş və İtaliya finala çıxmışdı.",
+        tmName: "İtaliya Milli Komandası",
+        tmUrl: "https://www.transfermarkt.com/italien/startseite/verein/3376"
+      }
+    ];
+
+    let fbIndex = 0;
+    function renderFootballFact() {
+      const f = footballFacts[fbIndex];
+      document.getElementById("fbCategory").textContent = "⚽ " + f.tag;
+      document.getElementById("fbCounter").textContent = `${fbIndex + 1} / ${footballFacts.length}`;
+      document.getElementById("fbText").textContent = f.text;
+      const link = document.getElementById("fbTmLink");
+      link.href = f.tmUrl;
+      link.textContent = `${f.tmName} — Transfermarkt ↗`;
+    }
+
+    function changeFootballFact(step) {
+      fbIndex = (fbIndex + step + footballFacts.length) % footballFacts.length;
+      renderFootballFact();
+    }
+    renderFootballFact();
+
+    // 3. TEXNOLOGIYA, KOSMOS & FIZIKA FAKTLARI
+    const sciFacts = [
+      {
+        tag: "Kosmos",
+        text: "Venera planetində bir gün (öz oxu ətrafında tam dövrəsi) onun Günəş ətrafındakı bir ilindən daha uzundur."
+      },
+      {
+        tag: "Texnologiya",
+        text: "1969-cu ildə insanları Aya aparan Apollo 11 gəmisinin kompüteri müasir adi bir smartfon şarj cihazından belə daha zəif hesablama gücünə malik idi."
+      },
+      {
+        tag: "Fizika",
+        text: "Neytron ulduzları o qədər sıxdır ki, ondan götürülən cəmi bir çay qaşığı maddənin çəkisi Yer kürəsində təxminən 1 milyard ton gələr."
+      },
+      {
+        tag: "Kosmos",
+        text: "1977-ci ildə buraxılan Voyager 1 kosmik gəmisi hazırda Yerdən 24 milyard kilometrdən uzaqdadır və göndərdiyi siqnalın bizə çatması 22 saatdan çox çəkir."
+      },
+      {
+        tag: "Kompüter Tarixi",
+        text: "İlk kompüter 'bug'ı (xətası) 1947-ci ildə Harvard Mark II kompüterinin relesinin arasına girib qısaqapanma yaradan real bir güvə kəpənəyi olub."
+      },
+      {
+        tag: "Fizika",
+        text: "Eynşteynin Nisbilik Nəzəriyyəsinə görə cazibə qüvvəsi zamanı yavaşladır — Beynəlxalq Kosmik Stansiyadakı astronavtlar Yerdəkilərə nisbətən saniyənin mində birləri qədər daha gec qocalırlar."
+      },
+      {
+        tag: "Texnologiya",
+        text: "Dünyadakı bütün internet trafikinin 95%-dən çoxu peyklərlə deyil, okeanların dibindən keçən nəhəng fiber-optik kabellər vasitəsilə ötürülür."
+      },
+      {
+        tag: "Kosmos",
+        text: "Saturn və Yupiter planetlərinin atmosferindəki yüksək təzyiq və ildırımlar nəticəsində havadan sözün əsl mənasında almaz yağışı yağır."
+      },
+      {
+        tag: "Texnologiya",
+        text: "1956-cı ildə IBM tərəfindən istehsal olunan ilk 5 meqabaytlıq sərt disk (RAMAC 305) 1 tondan ağır idi və təyyarə ilə daşınırdı."
+      },
+      {
+        tag: "Kosmos",
+        text: "Kosmos tam vakuum olduğu üçün iki metal parçası bir-birinə toxunduqda heç bir qaynaq aparatı olmadan avtomatik birləşir (Soyuq Qaynaq effekti)."
+      },
+      {
+        tag: "Fizika",
+        text: "Günəşin mərkəzində yaranan bir fotonun səthə çıxması yüz minlərlə il çəkir, amma Günəş səthindən Yerə çatması cəmi 8 dəqiqə 20 saniyə aparır."
+      },
+      {
+        tag: "Texnologiya",
+        text: "İlk veb-sayt 1991-ci ildə Tim Berners-Lee tərəfindən CERN-də yaradılıb və bu günə qədər orijinal ünvanında (info.cern.ch) hələ də aktivdir."
+      }
+    ];
+
+    let sciIndex = 0;
+    function renderSciFact() {
+      const f = sciFacts[sciIndex];
+      document.getElementById("sciCategory").textContent = f.tag;
+      document.getElementById("sciCounter").textContent = `${sciIndex + 1} / ${sciFacts.length}`;
+      document.getElementById("sciText").textContent = f.text;
+    }
+
+    function changeSciFact(step) {
+      sciIndex = (sciIndex + step + sciFacts.length) % sciFacts.length;
+      renderSciFact();
+    }
+    renderSciFact();
+
+    // 4. LINKLER
+    const defaultLinks = [
+      { title: "YouTube — @sinyor_editz", url: "https://www.youtube.com/@sinyor_editz/featured" },
+      { title: "Instagram — @sinyor_editz", url: "https://www.instagram.com/sinyor_editz/" },
+      { title: "Transfermarkt", url: "https://www.transfermarkt.com" }
+    ];
+
+    let customLinks = JSON.parse(localStorage.getItem("he_links")) || defaultLinks;
+
+    function renderLinks() {
+      const grid = document.getElementById("linksGrid");
+      grid.innerHTML = "";
+      customLinks.forEach((item, index) => {
+        const card = document.createElement("div");
+        card.className = "link-card";
+        card.innerHTML = `
+          <div class="link-info">
+            <a href="${item.url}" target="_blank" rel="noopener" class="link-title">${item.title}</a>
+            <span class="link-url">${item.url}</span>
+          </div>
+          <button class="delete-btn" title="Sil" onclick="deleteLink(${index})">✕</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleLinkForm() {
+      const form = document.getElementById("addLinkForm");
+      form.style.display = form.style.display === "grid" ? "none" : "grid";
+    }
+
+    function addCustomLink() {
+      const title = document.getElementById("linkTitleInput").value.trim();
+      let url = document.getElementById("linkUrlInput").value.trim();
+      if (!title || !url) return;
+      if (!url.startsWith("http://") && !url.startsWith("https://")) {
+        url = "https://" + url;
+      }
+      customLinks.push({ title, url });
+      localStorage.setItem("he_links", JSON.stringify(customLinks));
+      document.getElementById("linkTitleInput").value = "";
+      document.getElementById("linkUrlInput").value = "";
+      toggleLinkForm();
+      renderLinks();
+    }
+
+    function deleteLink(index) {
+      customLinks.splice(index, 1);
+      localStorage.setItem("he_links", JSON.stringify(customLinks));
+      renderLinks();
+    }
+    renderLinks();
+
+    // 5. SEXSI QEYDLER
+    const notesArea = document.getElementById("notesArea");
+    const notesStatus = document.getElementById("notesStatus");
+    notesArea.value = localStorage.getItem("he_notes") || "";
+
+    let saveTimeout;
+    notesArea.addEventListener("input", () => {
+      localStorage.setItem("he_notes", notesArea.value);
+      notesStatus.style.opacity = "1";
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        notesStatus.style.opacity = "0";
+      }, 1500);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
